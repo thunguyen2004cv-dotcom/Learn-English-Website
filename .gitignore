@@ -34,7 +34,8 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Local report deliverables (submitted separately as PDF)
-Bao_Cao_*.pdf
-Bao_Cao_*.docx
-~$*.docx
+# Local report deliverables (never push Word/PDF reports to Git)
+*.pdf
+*.docx
+*.doc
+~$*
