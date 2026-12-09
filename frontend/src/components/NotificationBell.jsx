@@ -105,8 +105,8 @@ const NotificationBell = () => {
       </button>
 
       {open && (
-        <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl border border-slate-200 bg-white shadow-xl z-50 overflow-hidden">
-          <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3 bg-slate-50/80">
+        <div className="fixed inset-x-3 top-[4.25rem] sm:absolute sm:inset-x-auto sm:top-auto sm:right-0 sm:mt-2 sm:w-96 rounded-2xl border border-slate-200 bg-white shadow-2xl z-50 overflow-hidden">
+          <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3 bg-slate-50/90">
             <span className="text-xs font-extrabold uppercase tracking-wide text-slate-800">
               Thông báo ({unreadCount} chưa đọc)
             </span>

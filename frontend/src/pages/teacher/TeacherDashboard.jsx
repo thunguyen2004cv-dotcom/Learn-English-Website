@@ -161,7 +161,7 @@ const TeacherDashboard = () => {
           type="button"
           disabled={user?.teacherStatus === 'pending'}
           onClick={openCreateModal}
-          className="inline-flex items-center gap-2 self-start rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-indigo-700 disabled:opacity-50 transition"
+          className="inline-flex w-full sm:w-auto justify-center items-center gap-2 self-start rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-indigo-700 disabled:opacity-50 transition"
         >
           <Plus className="h-4 w-4" />
           Tạo lớp học mới
@@ -236,7 +236,7 @@ const TeacherDashboard = () => {
                     }}
                     className="h-full w-full object-cover"
                   />
-                  <div className="absolute top-3 left-3 flex flex-wrap items-center gap-1.5">
+                  <div className="absolute top-3 left-3 right-3 flex flex-wrap items-center gap-1.5">
                     <span className="rounded-lg bg-slate-900/85 px-2.5 py-1 text-xs font-bold text-white">
                       {course.code}
                     </span>

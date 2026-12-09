@@ -67,28 +67,28 @@ const Navbar = () => {
             to="/"
             end
             className={({ isActive }) =>
-              `flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-semibold transition ${
+              `flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 lg:px-3.5 py-2 text-xs lg:text-sm font-semibold transition ${
                 isActive
                   ? 'bg-indigo-50 text-indigo-700'
                   : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
               }`
             }
           >
-            <BookOpen className="h-4 w-4" />
+            <BookOpen className="h-4 w-4 shrink-0" />
             Khám phá khóa học
           </NavLink>
 
           <NavLink
             to="/verify-certificate"
             className={({ isActive }) =>
-              `flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-semibold transition ${
+              `flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 lg:px-3.5 py-2 text-xs lg:text-sm font-semibold transition ${
                 isActive
                   ? 'bg-indigo-50 text-indigo-700'
                   : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
               }`
             }
           >
-            <Award className="h-4 w-4" />
+            <Award className="h-4 w-4 shrink-0" />
             Tra cứu Chứng chỉ
           </NavLink>
 
@@ -96,7 +96,7 @@ const Navbar = () => {
             <NavLink
               to={getDashboardLink()}
               className={({ isActive }) =>
-                `flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-semibold transition ${
+                `flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 lg:px-3.5 py-2 text-xs lg:text-sm font-semibold transition ${
                   isActive
                     ? 'bg-indigo-50 text-indigo-700'
                     : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
@@ -104,33 +104,34 @@ const Navbar = () => {
               }
             >
               {user.role === 'admin' ? (
-                <ShieldCheck className="h-4 w-4" />
+                <ShieldCheck className="h-4 w-4 shrink-0" />
               ) : (
-                <LayoutDashboard className="h-4 w-4" />
+                <LayoutDashboard className="h-4 w-4 shrink-0" />
               )}
               {getDashboardText()}
             </NavLink>
           )}
         </nav>
 
-        {/* User Actions */}
-        <div className="hidden md:flex items-center gap-2.5">
+        {/* Unified Right Actions (Single NotificationBell instance for both Laptop & Mobile) */}
+        <div className="flex items-center gap-2 sm:gap-2.5">
+          {isAuthenticated && <NotificationBell />}
+
           {isAuthenticated ? (
-            <>
-              <NotificationBell />
+            <div className="hidden md:flex items-center gap-2">
               <Link
                 to="/profile"
-                className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-1.5 hover:bg-slate-100 transition"
+                className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50/70 px-2.5 lg:px-3 py-1.5 hover:bg-slate-100 transition"
               >
-                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-indigo-600 text-xs font-bold text-white">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-xs font-bold text-white">
                   {user.fullName?.charAt(0)?.toUpperCase() || 'U'}
                 </div>
                 <div className="text-left">
-                  <p className="text-xs font-bold text-slate-800 max-w-[145px] truncate">
+                  <p className="text-xs font-bold text-slate-800 max-w-[115px] lg:max-w-[150px] truncate">
                     {user.fullName}
                   </p>
                   <span
-                    className={`inline-block rounded-full border px-2 py-0.5 text-[10px] font-semibold ${getRoleBadgeClass(
+                    className={`inline-block rounded-full border px-2 py-0.5 text-[10px] font-semibold leading-tight ${getRoleBadgeClass(
                       user.role
                     )}`}
                   >
@@ -145,104 +146,141 @@ const Navbar = () => {
                 type="button"
                 onClick={handleLogout}
                 title="Đăng xuất"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-600 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600 transition"
+                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-200 px-2.5 lg:px-3 py-2 text-sm font-semibold text-slate-600 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600 transition"
               >
                 <LogOut className="h-4 w-4" />
-                <span className="hidden lg:inline">Đăng xuất</span>
+                <span className="hidden xl:inline">Đăng xuất</span>
               </button>
-            </>
+            </div>
           ) : (
-            <>
+            <div className="hidden md:flex items-center gap-2">
               <Link
                 to="/login"
-                className="rounded-xl px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100 transition"
+                className="whitespace-nowrap rounded-xl px-3.5 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100 transition"
               >
                 Đăng nhập
               </Link>
               <Link
                 to="/register"
-                className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 transition"
+                className="whitespace-nowrap rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 transition"
               >
                 Đăng ký ngay
               </Link>
-            </>
+            </div>
           )}
-        </div>
 
-        {/* Mobile Menu Button */}
-        <div className="flex items-center gap-2 md:hidden">
-          <NotificationBell />
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
-            className="rounded-lg p-2 text-slate-600 hover:bg-slate-100"
+            aria-label="Mở menu điều hướng"
+            className="md:hidden rounded-xl border border-slate-200 bg-slate-50/70 p-2 text-slate-700 hover:bg-slate-100 transition"
           >
-            {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="md:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-3">
-          <Link
+        <div className="md:hidden border-t border-slate-200 bg-white px-4 py-4 shadow-lg space-y-2">
+          {isAuthenticated && (
+            <Link
+              to="/profile"
+              onClick={() => setMobileOpen(false)}
+              className="mb-3 flex items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-3"
+            >
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-sm font-extrabold text-white">
+                {user.fullName?.charAt(0)?.toUpperCase() || 'U'}
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-sm font-extrabold text-slate-900">{user.fullName}</p>
+                <p className="truncate text-xs text-slate-500">{user.email}</p>
+              </div>
+              <span
+                className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${getRoleBadgeClass(
+                  user.role
+                )}`}
+              >
+                {getRoleLabel(user.role)}
+              </span>
+            </Link>
+          )}
+
+          <NavLink
             to="/"
+            end
             onClick={() => setMobileOpen(false)}
-            className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100"
+            className={({ isActive }) =>
+              `flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition ${
+                isActive ? 'bg-indigo-50 text-indigo-700' : 'text-slate-700 hover:bg-slate-100'
+              }`
+            }
           >
             <BookOpen className="h-4 w-4 text-indigo-600" />
             Khám phá khóa học
-          </Link>
+          </NavLink>
 
-          <Link
+          <NavLink
             to="/verify-certificate"
             onClick={() => setMobileOpen(false)}
-            className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100"
+            className={({ isActive }) =>
+              `flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition ${
+                isActive ? 'bg-indigo-50 text-indigo-700' : 'text-slate-700 hover:bg-slate-100'
+              }`
+            }
           >
             <Award className="h-4 w-4 text-indigo-600" />
             Tra cứu Chứng chỉ
-          </Link>
+          </NavLink>
 
           {isAuthenticated ? (
             <>
-              <Link
+              <NavLink
                 to={getDashboardLink()}
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100"
+                className={({ isActive }) =>
+                  `flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition ${
+                    isActive ? 'bg-indigo-50 text-indigo-700' : 'text-slate-700 hover:bg-slate-100'
+                  }`
+                }
               >
                 <LayoutDashboard className="h-4 w-4 text-indigo-600" />
                 {getDashboardText()}
-              </Link>
-              <Link
+              </NavLink>
+              <NavLink
                 to="/profile"
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100"
+                className={({ isActive }) =>
+                  `flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition ${
+                    isActive ? 'bg-indigo-50 text-indigo-700' : 'text-slate-700 hover:bg-slate-100'
+                  }`
+                }
               >
                 <UserCircle2 className="h-4 w-4 text-indigo-600" />
-                Hồ sơ: {user.fullName} ({getRoleLabel(user.role)})
-              </Link>
+                Chỉnh sửa hồ sơ & mật khẩu
+              </NavLink>
               <button
                 type="button"
                 onClick={handleLogout}
-                className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-rose-600 hover:bg-rose-50"
+                className="flex w-full items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-rose-600 hover:bg-rose-50"
               >
                 <LogOut className="h-4 w-4" />
-                Đăng xuất
+                Đăng xuất tài khoản
               </button>
             </>
           ) : (
-            <div className="grid grid-cols-2 gap-2 pt-2">
+            <div className="grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-100">
               <Link
                 to="/login"
                 onClick={() => setMobileOpen(false)}
-                className="rounded-xl border border-slate-200 py-2.5 text-center text-sm font-semibold text-slate-700"
+                className="rounded-xl border border-slate-200 py-2.5 text-center text-sm font-semibold text-slate-700 hover:bg-slate-50"
               >
                 Đăng nhập
               </Link>
               <Link
                 to="/register"
                 onClick={() => setMobileOpen(false)}
-                className="rounded-xl bg-indigo-600 py-2.5 text-center text-sm font-semibold text-white"
+                className="rounded-xl bg-indigo-600 py-2.5 text-center text-sm font-semibold text-white hover:bg-indigo-700"
               >
                 Đăng ký
               </Link>

@@ -299,7 +299,7 @@ const StudentQuizSection = ({ courseId, onQuizSubmitted }) => {
                   type="button"
                   disabled={isExpired || outOfAttempts}
                   onClick={() => startQuiz(q)}
-                  className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-indigo-700 disabled:bg-slate-200 disabled:text-slate-500 transition"
+                  className="inline-flex w-full sm:w-auto justify-center shrink-0 items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-indigo-700 disabled:bg-slate-200 disabled:text-slate-500 transition"
                 >
                   <Play className="h-4 w-4" />
                   {isExpired

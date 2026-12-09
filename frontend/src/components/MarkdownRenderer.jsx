@@ -15,7 +15,7 @@ const renderInline = (text) => {
       return (
         <code
           key={idx}
-          className="rounded bg-indigo-50 px-1.5 py-0.5 font-mono text-xs font-semibold text-indigo-700"
+          className="rounded bg-indigo-50 px-1.5 py-0.5 font-mono text-xs font-semibold text-indigo-700 break-words"
         >
           {part.slice(1, -1)}
         </code>
@@ -31,14 +31,14 @@ const MarkdownRenderer = ({ content = '' }) => {
   const segments = String(content).split(/(```[\s\S]*?```)/g);
 
   return (
-    <div className="space-y-3 text-sm leading-relaxed text-slate-800">
+    <div className="min-w-0 max-w-full space-y-3 text-sm leading-relaxed text-slate-800 break-words">
       {segments.map((seg, sIdx) => {
         if (seg.startsWith('```') && seg.endsWith('```')) {
           const raw = seg.slice(3, -3).replace(/^[a-zA-Z]+\n/, '');
           return (
             <pre
               key={sIdx}
-              className="overflow-x-auto rounded-xl bg-slate-900 p-4 font-mono text-xs leading-relaxed text-slate-100 shadow-inner"
+              className="max-w-full overflow-x-auto rounded-xl bg-slate-900 p-3.5 sm:p-4 font-mono text-xs leading-relaxed text-slate-100 shadow-inner"
             >
               <code>{raw.trim()}</code>
             </pre>

@@ -185,7 +185,7 @@ const LiveClassroomPanel = ({ courseId, isTeacher = false, onChanged }) => {
       <div className={`grid gap-6 ${isTeacher ? 'lg:grid-cols-12' : ''}`}>
         {/* Form tạo lịch dành cho Giảng viên */}
         {isTeacher && (
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-5 min-w-0">
             <form
               onSubmit={handleCreate}
               className="rounded-2xl border border-slate-200 bg-white p-6 space-y-4 shadow-sm"
@@ -209,7 +209,7 @@ const LiveClassroomPanel = ({ courseId, isTeacher = false, onChanged }) => {
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-bold uppercase text-slate-700 mb-1">
                     Thời gian bắt đầu *
@@ -281,7 +281,7 @@ const LiveClassroomPanel = ({ courseId, isTeacher = false, onChanged }) => {
         )}
 
         {/* Danh sách các buổi học trực tiếp */}
-        <div className={isTeacher ? 'lg:col-span-7 space-y-4' : 'space-y-4'}>
+        <div className={isTeacher ? 'lg:col-span-7 min-w-0 space-y-4' : 'min-w-0 space-y-4'}>
           {sessions.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center text-sm text-slate-500">
               Chưa có lịch phòng học trực tiếp nào trong lớp học này.

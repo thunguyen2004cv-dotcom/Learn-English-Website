@@ -55,32 +55,32 @@ const AiTutorPanel = ({ courseId, selectedMaterial }) => {
   };
 
   return (
-    <div className="rounded-2xl border border-indigo-200 bg-white shadow-sm overflow-hidden">
-      <div className="bg-gradient-to-r from-indigo-600 to-violet-600 px-5 py-4 text-white flex items-center justify-between">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/20">
+    <div className="min-w-0 rounded-2xl border border-indigo-200 bg-white shadow-sm overflow-hidden">
+      <div className="bg-gradient-to-r from-indigo-600 to-violet-600 px-4 sm:px-5 py-4 text-white flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5 min-w-0 flex-1">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/20">
             <Bot className="h-5 w-5" />
           </div>
-          <div>
+          <div className="min-w-0 flex-1">
             <h3 className="text-sm font-extrabold">Trợ giảng Ảo AI (24/7)</h3>
-            <p className="text-[11px] text-indigo-100">
+            <p className="truncate text-[11px] text-indigo-100">
               {selectedMaterial
                 ? `Ngữ cảnh: ${selectedMaterial.title}`
                 : 'Ngữ cảnh toàn bộ đề cương khóa học'}
             </p>
           </div>
         </div>
-        <Sparkles className="h-5 w-5 text-amber-300" />
+        <Sparkles className="h-5 w-5 shrink-0 text-amber-300" />
       </div>
 
       {/* Gợi ý câu hỏi nhanh */}
-      <div className="flex flex-wrap gap-1.5 border-b border-slate-100 bg-slate-50 px-4 py-2.5">
+      <div className="flex overflow-x-auto no-scrollbar sm:flex-wrap gap-1.5 border-b border-slate-100 bg-slate-50 px-4 py-2.5">
         {QUICK_PROMPTS.map((p) => (
           <button
             key={p}
             type="button"
             onClick={() => sendQuestion(p)}
-            className="rounded-full border border-indigo-200 bg-white px-3 py-1 text-[11px] font-semibold text-indigo-700 hover:bg-indigo-50 transition"
+            className="shrink-0 whitespace-nowrap rounded-full border border-indigo-200 bg-white px-3 py-1 text-[11px] font-semibold text-indigo-700 hover:bg-indigo-50 transition"
           >
             ✨ {p}
           </button>
@@ -129,12 +129,12 @@ const AiTutorPanel = ({ courseId, selectedMaterial }) => {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Hỏi AI về nội dung bài học, khái niệm hoặc cách làm bài..."
-          className="flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-xs focus:border-indigo-500 focus:outline-none"
+          className="min-w-0 flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-xs focus:border-indigo-500 focus:outline-none"
         />
         <button
           type="submit"
           disabled={loading}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white hover:bg-indigo-700 disabled:opacity-60"
+          className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white hover:bg-indigo-700 disabled:opacity-60"
         >
           <Send className="h-3.5 w-3.5" />
           Hỏi AI

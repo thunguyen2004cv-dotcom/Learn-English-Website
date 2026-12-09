@@ -24,7 +24,7 @@ export const ToastProvider = ({ children }) => {
   return (
     <ToastContext.Provider value={{ showToast }}>
       {children}
-      <div className="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-md w-full px-4 sm:px-0 pointer-events-none">
+      <div className="fixed inset-x-3 bottom-4 sm:inset-x-auto sm:bottom-5 sm:right-5 z-50 flex flex-col gap-2.5 sm:w-full sm:max-w-md pointer-events-none">
         {toasts.map((toast) => {
           const isError = toast.type === 'error';
           const isInfo = toast.type === 'info';

@@ -56,14 +56,14 @@ const HomePage = () => {
     <div className="pb-16">
       {/* Hero Banner */}
       <section className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-indigo-950 to-indigo-900 text-white">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
-          <div className="grid items-center gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-7">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-20">
+          <div className="grid items-center gap-8 lg:gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-7 min-w-0">
               <div className="inline-flex items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-500/15 px-3.5 py-1.5 text-xs font-semibold text-indigo-200">
-                <Sparkles className="h-3.5 w-3.5 text-amber-300" />
-                Hệ thống Lớp học Trực tuyến — MERN Stack
+                <Sparkles className="h-3.5 w-3.5 shrink-0 text-amber-300" />
+                <span className="truncate">Hệ thống Lớp học Trực tuyến — MERN Stack</span>
               </div>
-              <h1 className="mt-5 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl leading-tight">
+              <h1 className="mt-4 sm:mt-5 text-2xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl leading-tight">
                 Nền tảng học tập số hiện đại dành cho{' '}
                 <span className="text-indigo-300">Giảng viên & Sinh viên</span>
               </h1>
@@ -130,32 +130,32 @@ const HomePage = () => {
             </div>
 
             {/* Khối điểm nhấn kỹ thuật */}
-            <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <div className="rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur">
-                <BookOpen className="h-7 w-7 text-indigo-300" />
-                <h3 className="mt-3 text-sm font-bold">Lộ trình Chương & Live</h3>
-                <p className="mt-1 text-xs text-slate-300 leading-relaxed">
+            <div className="lg:col-span-5 grid grid-cols-2 gap-2.5 sm:gap-3.5">
+              <div className="rounded-2xl border border-white/10 bg-white/5 p-3.5 sm:p-5 backdrop-blur">
+                <BookOpen className="h-6 w-6 sm:h-7 sm:w-7 text-indigo-300" />
+                <h3 className="mt-2.5 sm:mt-3 text-xs sm:text-sm font-bold">Lộ trình Chương & Live</h3>
+                <p className="mt-1 text-[11px] sm:text-xs text-slate-300 leading-relaxed">
                   Bài giảng PDF/Video/Markdown theo chương, kết hợp Phòng học trực tiếp & điểm danh tự động.
                 </p>
               </div>
-              <div className="rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur">
-                <Award className="h-7 w-7 text-emerald-300" />
-                <h3 className="mt-3 text-sm font-bold">Quiz, Sổ điểm & Chứng chỉ</h3>
-                <p className="mt-1 text-xs text-slate-300 leading-relaxed">
+              <div className="rounded-2xl border border-white/10 bg-white/5 p-3.5 sm:p-5 backdrop-blur">
+                <Award className="h-6 w-6 sm:h-7 sm:w-7 text-emerald-300" />
+                <h3 className="mt-2.5 sm:mt-3 text-xs sm:text-sm font-bold">Quiz, Sổ điểm & Chứng chỉ</h3>
+                <p className="mt-1 text-[11px] sm:text-xs text-slate-300 leading-relaxed">
                   Thi trắc nghiệm đếm ngược tự chấm, xuất sổ điểm Excel và cấp Chứng chỉ PDF điện tử.
                 </p>
               </div>
-              <div className="rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur">
-                <Layers className="h-7 w-7 text-amber-300" />
-                <h3 className="mt-3 text-sm font-bold">Thảo luận & Trợ giảng AI</h3>
-                <p className="mt-1 text-xs text-slate-300 leading-relaxed">
+              <div className="rounded-2xl border border-white/10 bg-white/5 p-3.5 sm:p-5 backdrop-blur">
+                <Layers className="h-6 w-6 sm:h-7 sm:w-7 text-amber-300" />
+                <h3 className="mt-2.5 sm:mt-3 text-xs sm:text-sm font-bold">Thảo luận & Trợ giảng AI</h3>
+                <p className="mt-1 text-[11px] sm:text-xs text-slate-300 leading-relaxed">
                   Diễn đàn Q&A thời gian thực qua Socket.io cùng Trợ giảng AI giải đáp học liệu 24/7.
                 </p>
               </div>
-              <div className="rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur">
-                <ShieldCheck className="h-7 w-7 text-rose-300" />
-                <h3 className="mt-3 text-sm font-bold">Bảo mật OTP, RBAC & Audit</h3>
-                <p className="mt-1 text-xs text-slate-300 leading-relaxed">
+              <div className="rounded-2xl border border-white/10 bg-white/5 p-3.5 sm:p-5 backdrop-blur">
+                <ShieldCheck className="h-6 w-6 sm:h-7 sm:w-7 text-rose-300" />
+                <h3 className="mt-2.5 sm:mt-3 text-xs sm:text-sm font-bold">Bảo mật OTP, RBAC & Audit</h3>
+                <p className="mt-1 text-[11px] sm:text-xs text-slate-300 leading-relaxed">
                   Khôi phục mật khẩu OTP, xét duyệt Giảng viên, mã tham gia lớp và Nhật ký Audit Logs.
                 </p>
               </div>
@@ -190,12 +190,12 @@ const HomePage = () => {
           )}
         </div>
 
-        {/* Bộ lọc Danh mục */}
-        <div className="mt-5 flex flex-wrap gap-2">
+        {/* Bộ lọc Danh mục (Vuốt ngang mượt trên điện thoại, tự xuống dòng trên máy tính) */}
+        <div className="mt-5 flex overflow-x-auto no-scrollbar sm:flex-wrap gap-2 pb-1 -mx-4 px-4 sm:mx-0 sm:px-0">
           <button
             type="button"
             onClick={() => setSelectedCategory('')}
-            className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
+            className={`shrink-0 whitespace-nowrap rounded-xl px-4 py-2 text-xs font-bold transition ${
               selectedCategory === ''
                 ? 'bg-indigo-600 text-white shadow-sm'
                 : 'bg-white border border-slate-200 text-slate-600 hover:border-indigo-300'
@@ -208,7 +208,7 @@ const HomePage = () => {
               key={cat._id}
               type="button"
               onClick={() => setSelectedCategory(cat._id)}
-              className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
+              className={`shrink-0 whitespace-nowrap rounded-xl px-4 py-2 text-xs font-bold transition ${
                 selectedCategory === cat._id
                   ? 'bg-indigo-600 text-white shadow-sm'
                   : 'bg-white border border-slate-200 text-slate-600 hover:border-indigo-300'

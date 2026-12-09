@@ -483,7 +483,7 @@ const TeacherCourseManagePage = () => {
       </Link>
 
       {/* Banner Lớp học */}
-      <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+      <div className="rounded-3xl border border-slate-200 bg-white p-4 sm:p-6 shadow-sm">
         <div className="flex flex-wrap items-center gap-2">
           <span className="rounded-lg bg-indigo-600 px-2.5 py-0.5 text-xs font-bold text-white">
             {course.code}
@@ -497,86 +497,86 @@ const TeacherCourseManagePage = () => {
             </span>
           )}
         </div>
-        <h1 className="mt-2 text-2xl font-extrabold text-slate-900">{course.title}</h1>
+        <h1 className="mt-2 text-xl sm:text-2xl font-extrabold text-slate-900">{course.title}</h1>
         <p className="mt-1 text-sm text-slate-500">{course.description}</p>
 
-        {/* Thanh 6 Tab Quản lý Lớp học */}
-        <div className="mt-6 flex flex-wrap gap-2 border-t border-slate-100 pt-4">
+        {/* Thanh 6 Tab Quản lý Lớp học (Vuốt ngang mượt trên điện thoại) */}
+        <div className="mt-5 flex overflow-x-auto no-scrollbar sm:flex-wrap gap-2 border-t border-slate-100 pt-4 -mx-1 px-1 sm:mx-0 sm:px-0">
           <button
             type="button"
             onClick={() => setActiveTab('materials')}
-            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold transition ${
+            className={`inline-flex shrink-0 whitespace-nowrap items-center gap-2 rounded-xl px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-bold transition ${
               activeTab === 'materials'
                 ? 'bg-indigo-600 text-white shadow-sm'
                 : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
             }`}
           >
-            <BookOpen className="h-4 w-4" />
+            <BookOpen className="h-4 w-4 shrink-0" />
             Học liệu ({course.materials?.length || 0})
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab('assignments')}
-            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold transition ${
+            className={`inline-flex shrink-0 whitespace-nowrap items-center gap-2 rounded-xl px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-bold transition ${
               activeTab === 'assignments'
                 ? 'bg-indigo-600 text-white shadow-sm'
                 : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
             }`}
           >
-            <ClipboardList className="h-4 w-4" />
+            <ClipboardList className="h-4 w-4 shrink-0" />
             Bài tập & Chấm AI ({assignments.length})
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab('quizzes')}
-            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold transition ${
+            className={`inline-flex shrink-0 whitespace-nowrap items-center gap-2 rounded-xl px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-bold transition ${
               activeTab === 'quizzes'
                 ? 'bg-indigo-600 text-white shadow-sm'
                 : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
             }`}
           >
-            <HelpCircle className="h-4 w-4" />
+            <HelpCircle className="h-4 w-4 shrink-0" />
             Đề Trắc nghiệm ({quizzes.length})
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab('live')}
-            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold transition ${
+            className={`inline-flex shrink-0 whitespace-nowrap items-center gap-2 rounded-xl px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-bold transition ${
               activeTab === 'live'
                 ? 'bg-indigo-600 text-white shadow-sm'
                 : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
             }`}
           >
-            <Radio className="h-4 w-4" />
+            <Radio className="h-4 w-4 shrink-0" />
             Phòng học Trực tiếp
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab('discussions')}
-            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold transition ${
+            className={`inline-flex shrink-0 whitespace-nowrap items-center gap-2 rounded-xl px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-bold transition ${
               activeTab === 'discussions'
                 ? 'bg-indigo-600 text-white shadow-sm'
                 : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
             }`}
           >
-            <MessageSquare className="h-4 w-4" />
+            <MessageSquare className="h-4 w-4 shrink-0" />
             Thảo luận Q&A
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab('students')}
-            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold transition ${
+            className={`inline-flex shrink-0 whitespace-nowrap items-center gap-2 rounded-xl px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-bold transition ${
               activeTab === 'students'
                 ? 'bg-indigo-600 text-white shadow-sm'
                 : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
             }`}
           >
-            <Users className="h-4 w-4" />
+            <Users className="h-4 w-4 shrink-0" />
             Sổ điểm & Sinh viên ({approvedStudents.length}
             {pendingStudents.length > 0 ? ` + ${pendingStudents.length} chờ` : ''})
           </button>
@@ -586,7 +586,7 @@ const TeacherCourseManagePage = () => {
       {/* TAB 1: QUẢN LÝ HỌC LIỆU THEO CHƯƠNG */}
       {activeTab === 'materials' && (
         <div className="mt-6 grid gap-6 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-5 min-w-0">
             <form
               onSubmit={handleAddMaterial}
               className="rounded-2xl border border-slate-200 bg-white p-6 space-y-4 shadow-sm"
@@ -714,7 +714,7 @@ const TeacherCourseManagePage = () => {
             </form>
           </div>
 
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-7 min-w-0">
             <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
               <h2 className="text-base font-extrabold text-slate-900">
                 Danh sách học liệu đã đăng ({course.materials?.length || 0})
@@ -800,7 +800,7 @@ const TeacherCourseManagePage = () => {
       {/* TAB 2: TẠO BÀI TẬP, KIỂM TRA TRÙNG LẶP & AI HỖ TRỢ CHẤM ĐIỂM */}
       {activeTab === 'assignments' && (
         <div className="mt-6 grid gap-6 lg:grid-cols-12">
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-4 min-w-0">
             <form
               onSubmit={handleCreateAssignment}
               className="rounded-2xl border border-slate-200 bg-white p-6 space-y-4 shadow-sm"
@@ -824,8 +824,8 @@ const TeacherCourseManagePage = () => {
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
-                <div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-12 gap-3">
+                <div className="xl:col-span-8">
                   <label className="block text-xs font-bold uppercase text-slate-700 mb-1">
                     Hạn nộp *
                   </label>
@@ -834,10 +834,10 @@ const TeacherCourseManagePage = () => {
                     required
                     value={assignForm.dueDate}
                     onChange={(e) => setAssignForm((p) => ({ ...p, dueDate: e.target.value }))}
-                    className="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs focus:border-indigo-500 focus:outline-none"
+                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs focus:border-indigo-500 focus:outline-none"
                   />
                 </div>
-                <div>
+                <div className="xl:col-span-4">
                   <label className="block text-xs font-bold uppercase text-slate-700 mb-1">
                     Thang điểm
                   </label>
@@ -923,7 +923,7 @@ const TeacherCourseManagePage = () => {
             </form>
           </div>
 
-          <div className="lg:col-span-8 space-y-4">
+          <div className="lg:col-span-8 min-w-0 space-y-4">
             {assignments.length === 0 ? (
               <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500">
                 Lớp học chưa có bài tập nào.
@@ -934,10 +934,10 @@ const TeacherCourseManagePage = () => {
                 return (
                   <div
                     key={assign._id}
-                    className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+                    className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 shadow-sm"
                   >
                     <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
-                      <div>
+                      <div className="min-w-0 flex-1">
                         <h3 className="text-base font-extrabold text-slate-900">{assign.title}</h3>
                         <p className="mt-1 text-xs text-slate-500">
                           Hạn nộp: {formatDateTime(assign.dueDate)} • Thang điểm: {assign.maxScore}{' '}
@@ -948,24 +948,25 @@ const TeacherCourseManagePage = () => {
                         </p>
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-2">
+                      <div className="flex shrink-0 items-center gap-2">
                         <button
                           type="button"
                           onClick={() => openSubmissionsPanel(assign._id)}
-                          className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition ${
+                          className={`inline-flex flex-1 sm:flex-initial justify-center whitespace-nowrap items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition ${
                             isOpen
                               ? 'bg-indigo-600 text-white'
                               : 'bg-indigo-50 text-indigo-700 hover:bg-indigo-100'
                           }`}
                         >
-                          <Award className="h-4 w-4" />
+                          <Award className="h-4 w-4 shrink-0" />
                           Bài nộp ({assign.submissionCount || 0}/{assign.totalStudents || 0}) • Đã
                           chấm {assign.gradedCount || 0}
                         </button>
                         <button
                           type="button"
                           onClick={() => handleDeleteAssignment(assign._id)}
-                          className="rounded-xl border border-slate-200 p-2 text-slate-400 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600"
+                          title="Xóa bài tập"
+                          className="shrink-0 rounded-xl border border-slate-200 p-2 text-slate-400 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
@@ -1195,7 +1196,7 @@ const TeacherCourseManagePage = () => {
       {/* TAB 3: TẠO ĐỀ TRẮC NGHIỆM & TRỢ LÝ AI SINH CÂU HỎI */}
       {activeTab === 'quizzes' && (
         <div className="mt-6 grid gap-6 lg:grid-cols-12">
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-6 min-w-0">
             <form
               onSubmit={handleCreateQuiz}
               className="rounded-2xl border border-slate-200 bg-white p-6 space-y-4 shadow-sm"
@@ -1213,7 +1214,7 @@ const TeacherCourseManagePage = () => {
                   <Sparkles className="h-4 w-4 text-indigo-600" />
                   Trợ lý AI sinh câu hỏi tự động từ học liệu khóa học
                 </p>
-                <div className="flex gap-2">
+                <div className="flex flex-col sm:flex-row gap-2">
                   <input
                     type="text"
                     value={aiTopic}
@@ -1397,7 +1398,7 @@ const TeacherCourseManagePage = () => {
                 ))}
               </div>
 
-              <div className="flex gap-2">
+              <div className="flex flex-col sm:flex-row gap-2">
                 <button
                   type="button"
                   onClick={() =>
@@ -1406,7 +1407,7 @@ const TeacherCourseManagePage = () => {
                       questions: [...p.questions, EMPTY_QUESTION()],
                     }))
                   }
-                  className="rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100"
+                  className="rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-100"
                 >
                   + Thêm câu hỏi
                 </button>
@@ -1421,7 +1422,7 @@ const TeacherCourseManagePage = () => {
             </form>
           </div>
 
-          <div className="lg:col-span-6 space-y-4">
+          <div className="lg:col-span-6 min-w-0 space-y-4">
             {quizzes.length === 0 ? (
               <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500">
                 Chưa có đề trắc nghiệm nào trong lớp học này.
@@ -1582,74 +1583,157 @@ const TeacherCourseManagePage = () => {
                 Chưa có sinh viên chính thức trong lớp học này.
               </div>
             ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-sm">
-                  <thead className="bg-slate-50 text-xs font-bold uppercase text-slate-600">
-                    <tr>
-                      <th className="px-5 py-3.5">Sinh viên</th>
-                      <th className="px-5 py-3.5">Chuyên cần</th>
-                      <th className="px-5 py-3.5">Điểm danh Live</th>
-                      <th className="px-5 py-3.5">Bài tập TB</th>
-                      <th className="px-5 py-3.5">Quiz TB</th>
-                      <th className="px-5 py-3.5">Tổng kết (Hệ 10)</th>
-                      <th className="px-5 py-3.5">Chứng chỉ</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100">
-                    {approvedStudents.map((row) => (
-                      <tr key={row._id} className="hover:bg-slate-50/70">
-                        <td className="px-5 py-4">
-                          <p className="font-bold text-slate-900">{row.student?.fullName}</p>
-                          <p className="text-xs text-slate-500">{row.student?.email}</p>
-                        </td>
-                        <td className="px-5 py-4">
-                          <div className="flex items-center gap-2">
-                            <div className="h-2 w-20 rounded-full bg-slate-100 overflow-hidden">
-                              <div
-                                className="h-full rounded-full bg-indigo-600"
-                                style={{ width: `${row.progressPercent}%` }}
-                              />
-                            </div>
-                            <span className="text-xs font-bold text-indigo-700">
-                              {row.progressPercent}%
-                            </span>
-                          </div>
-                        </td>
-                        <td className="px-5 py-4 text-xs font-semibold text-slate-600">
-                          {row.liveAttended} / {row.totalLiveSessions} buổi
-                        </td>
-                        <td className="px-5 py-4 text-xs">
-                          <span className="font-bold text-slate-800">
-                            {row.averageScore !== null ? `${row.averageScore}/10` : '—'}
-                          </span>
-                          <span className="block text-[11px] text-slate-400">
-                            ({row.submittedAssignments}/{row.totalAssignments} bài)
-                          </span>
-                        </td>
-                        <td className="px-5 py-4 text-xs">
-                          <span className="font-bold text-slate-800">
-                            {row.quizAverage !== null ? `${row.quizAverage}/10` : '—'}
-                          </span>
-                          <span className="block text-[11px] text-slate-400">
-                            ({row.completedQuizzes}/{row.totalQuizzes} đề)
-                          </span>
-                        </td>
-                        <td className="px-5 py-4">
-                          <span className="text-sm font-extrabold text-indigo-700">
+              <>
+                {/* Giao diện thẻ Sổ điểm tối ưu cho Điện thoại (Mobile < md) */}
+                <div className="md:hidden divide-y divide-slate-100">
+                  {approvedStudents.map((row) => (
+                    <div key={row._id} className="p-4 space-y-3">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="min-w-0">
+                          <p className="truncate text-sm font-extrabold text-slate-900">
+                            {row.student?.fullName}
+                          </p>
+                          <p className="truncate text-xs text-slate-500">{row.student?.email}</p>
+                        </div>
+                        <div className="shrink-0 text-right">
+                          <span className="text-base font-extrabold text-indigo-700">
                             {row.finalGrade}
                           </span>
-                          <span className="ml-2 rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-700">
+                          <span className="ml-1.5 rounded-full bg-indigo-50 px-2 py-0.5 text-[11px] font-bold text-indigo-700">
                             {row.classification}
                           </span>
-                        </td>
-                        <td className="px-5 py-4 text-xs font-mono font-bold text-emerald-700">
-                          {row.certificateCode || '—'}
-                        </td>
+                        </div>
+                      </div>
+
+                      <div>
+                        <div className="flex items-center justify-between text-xs mb-1">
+                          <span className="font-semibold text-slate-600">Chuyên cần học liệu</span>
+                          <span className="font-bold text-indigo-700">{row.progressPercent}%</span>
+                        </div>
+                        <div className="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
+                          <div
+                            className="h-full rounded-full bg-indigo-600"
+                            style={{ width: `${row.progressPercent}%` }}
+                          />
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-3 gap-2 rounded-xl bg-slate-50 p-2.5 text-center text-xs">
+                        <div>
+                          <p className="text-[10px] font-semibold uppercase text-slate-400">
+                            Bài tập TB
+                          </p>
+                          <p className="mt-0.5 font-bold text-slate-800">
+                            {row.averageScore !== null ? `${row.averageScore}/10` : '—'}
+                          </p>
+                          <p className="text-[10px] text-slate-400">
+                            ({row.submittedAssignments}/{row.totalAssignments})
+                          </p>
+                        </div>
+                        <div>
+                          <p className="text-[10px] font-semibold uppercase text-slate-400">
+                            Quiz TB
+                          </p>
+                          <p className="mt-0.5 font-bold text-slate-800">
+                            {row.quizAverage !== null ? `${row.quizAverage}/10` : '—'}
+                          </p>
+                          <p className="text-[10px] text-slate-400">
+                            ({row.completedQuizzes}/{row.totalQuizzes})
+                          </p>
+                        </div>
+                        <div>
+                          <p className="text-[10px] font-semibold uppercase text-slate-400">
+                            Điểm danh
+                          </p>
+                          <p className="mt-0.5 font-bold text-slate-800">
+                            {row.liveAttended}/{row.totalLiveSessions}
+                          </p>
+                          <p className="text-[10px] text-slate-400">buổi Live</p>
+                        </div>
+                      </div>
+
+                      {row.certificateCode && (
+                        <div className="flex items-center justify-between rounded-xl bg-emerald-50 px-3 py-1.5 text-xs">
+                          <span className="font-semibold text-emerald-800">Mã chứng chỉ:</span>
+                          <span className="font-mono font-bold text-emerald-700">
+                            {row.certificateCode}
+                          </span>
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+
+                {/* Bảng Sổ điểm đầy đủ cho Laptop / Tablet (md+) */}
+                <div className="hidden md:block overflow-x-auto">
+                  <table className="w-full text-left text-sm">
+                    <thead className="bg-slate-50 text-xs font-bold uppercase text-slate-600 whitespace-nowrap">
+                      <tr>
+                        <th className="px-5 py-3.5">Sinh viên</th>
+                        <th className="px-5 py-3.5">Chuyên cần</th>
+                        <th className="px-5 py-3.5">Điểm danh Live</th>
+                        <th className="px-5 py-3.5">Bài tập TB</th>
+                        <th className="px-5 py-3.5">Quiz TB</th>
+                        <th className="px-5 py-3.5">Tổng kết (Hệ 10)</th>
+                        <th className="px-5 py-3.5">Chứng chỉ</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100">
+                      {approvedStudents.map((row) => (
+                        <tr key={row._id} className="hover:bg-slate-50/70">
+                          <td className="px-5 py-4">
+                            <p className="font-bold text-slate-900">{row.student?.fullName}</p>
+                            <p className="text-xs text-slate-500">{row.student?.email}</p>
+                          </td>
+                          <td className="px-5 py-4 whitespace-nowrap">
+                            <div className="flex items-center gap-2">
+                              <div className="h-2 w-20 rounded-full bg-slate-100 overflow-hidden">
+                                <div
+                                  className="h-full rounded-full bg-indigo-600"
+                                  style={{ width: `${row.progressPercent}%` }}
+                                />
+                              </div>
+                              <span className="text-xs font-bold text-indigo-700">
+                                {row.progressPercent}%
+                              </span>
+                            </div>
+                          </td>
+                          <td className="px-5 py-4 text-xs font-semibold text-slate-600 whitespace-nowrap">
+                            {row.liveAttended} / {row.totalLiveSessions} buổi
+                          </td>
+                          <td className="px-5 py-4 text-xs whitespace-nowrap">
+                            <span className="font-bold text-slate-800">
+                              {row.averageScore !== null ? `${row.averageScore}/10` : '—'}
+                            </span>
+                            <span className="block text-[11px] text-slate-400">
+                              ({row.submittedAssignments}/{row.totalAssignments} bài)
+                            </span>
+                          </td>
+                          <td className="px-5 py-4 text-xs whitespace-nowrap">
+                            <span className="font-bold text-slate-800">
+                              {row.quizAverage !== null ? `${row.quizAverage}/10` : '—'}
+                            </span>
+                            <span className="block text-[11px] text-slate-400">
+                              ({row.completedQuizzes}/{row.totalQuizzes} đề)
+                            </span>
+                          </td>
+                          <td className="px-5 py-4 whitespace-nowrap">
+                            <span className="text-sm font-extrabold text-indigo-700">
+                              {row.finalGrade}
+                            </span>
+                            <span className="ml-2 rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-700">
+                              {row.classification}
+                            </span>
+                          </td>
+                          <td className="px-5 py-4 text-xs font-mono font-bold text-emerald-700 whitespace-nowrap">
+                            {row.certificateCode || '—'}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </>
             )}
           </div>
         </div>

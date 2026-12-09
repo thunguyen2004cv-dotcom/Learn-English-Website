@@ -22,12 +22,12 @@ const CourseCard = ({ course, progressPercent, enrollmentStatus }) => {
           }}
           className="h-full w-full object-cover group-hover:scale-105 transition duration-500"
         />
-        <div className="absolute top-3 left-3 flex flex-wrap items-center gap-1.5">
+        <div className="absolute top-3 left-3 right-3 flex flex-wrap items-center gap-1.5">
           <span className="rounded-lg bg-slate-900/80 backdrop-blur px-2.5 py-1 text-xs font-bold text-white">
             {course.code}
           </span>
           {course.category?.name && (
-            <span className="rounded-lg bg-white/95 backdrop-blur px-2.5 py-1 text-xs font-semibold text-indigo-700 shadow-sm">
+            <span className="max-w-[185px] truncate rounded-lg bg-white/95 backdrop-blur px-2.5 py-1 text-xs font-semibold text-indigo-700 shadow-sm">
               {course.category.name}
             </span>
           )}
@@ -89,8 +89,8 @@ const CourseCard = ({ course, progressPercent, enrollmentStatus }) => {
         )}
 
         <div className="mt-auto pt-4">
-          <div className="flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-slate-500">
-            <div className="flex items-center gap-2.5">
+          <div className="flex items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs text-slate-500">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 min-w-0">
               <span className="inline-flex items-center gap-1" title="Số học liệu">
                 <BookOpen className="h-3.5 w-3.5 text-indigo-500" />
                 {course.materialsCount ?? course.materials?.length ?? 0} bài
@@ -119,7 +119,7 @@ const CourseCard = ({ course, progressPercent, enrollmentStatus }) => {
                   ? `/student/courses/${course._id}`
                   : `/courses/${course._id}`
               }
-              className="inline-flex items-center gap-1 font-bold text-indigo-600 hover:text-indigo-800"
+              className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 font-bold text-indigo-600 hover:text-indigo-800"
             >
               {typeof progressPercent === 'number' && enrollmentStatus !== 'pending'
                 ? 'Vào lớp'

@@ -255,11 +255,11 @@ const AdminDashboard = () => {
       {/* Thẻ thống kê tổng quan */}
       {stats && (
         <>
-          <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
-            <div className="rounded-2xl border border-slate-200 bg-white p-5">
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
               <p className="text-xs font-semibold text-slate-500">Tổng người dùng</p>
               <p className="mt-1 text-2xl font-extrabold text-slate-900">{stats.totalUsers}</p>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-[11px] sm:text-xs text-slate-500">
                 {stats.teachersCount} GV • {stats.studentsCount} SV
                 {stats.pendingTeachersCount > 0 && (
                   <span className="ml-1 font-bold text-amber-600">
@@ -268,28 +268,28 @@ const AdminDashboard = () => {
                 )}
               </p>
             </div>
-            <div className="rounded-2xl border border-slate-200 bg-white p-5">
-              <p className="text-xs font-semibold text-slate-500">Tài khoản đang khóa</p>
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
+              <p className="text-xs font-semibold text-slate-500">Tài khoản khóa</p>
               <p className="mt-1 text-2xl font-extrabold text-rose-600">
                 {stats.lockedUsersCount}
               </p>
-              <p className="mt-1 text-xs text-slate-500">Kiểm soát truy cập tức thì</p>
+              <p className="mt-1 text-[11px] sm:text-xs text-slate-500">Kiểm soát truy cập tức thì</p>
             </div>
-            <div className="rounded-2xl border border-slate-200 bg-white p-5">
-              <p className="text-xs font-semibold text-slate-500">Khóa học & Đề Quiz</p>
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
+              <p className="text-xs font-semibold text-slate-500">Khóa học & Quiz</p>
               <p className="mt-1 text-2xl font-extrabold text-indigo-600">
                 {stats.coursesCount} lớp
               </p>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-[11px] sm:text-xs text-slate-500">
                 {stats.quizzesCount || 0} đề Quiz • {stats.liveSessionsCount || 0} phòng Live
               </p>
             </div>
-            <div className="rounded-2xl border border-slate-200 bg-white p-5">
-              <p className="text-xs font-semibold text-slate-500">Ghi danh & Tương tác</p>
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
+              <p className="text-xs font-semibold text-slate-500">Ghi danh & Nộp bài</p>
               <p className="mt-1 text-2xl font-extrabold text-emerald-600">
                 {stats.enrollmentsCount}
               </p>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-[11px] sm:text-xs text-slate-500">
                 {stats.submissionsCount} bài nộp • {stats.discussionsCount || 0} thảo luận
               </p>
             </div>
@@ -384,57 +384,57 @@ const AdminDashboard = () => {
         </>
       )}
 
-      {/* Chuyển Tab Quản trị */}
-      <div className="mt-8 flex flex-wrap gap-2">
+      {/* Chuyển Tab Quản trị (Vuốt ngang mượt trên điện thoại) */}
+      <div className="mt-7 flex overflow-x-auto no-scrollbar sm:flex-wrap gap-2 pb-1 -mx-4 px-4 sm:mx-0 sm:px-0">
         <button
           type="button"
           onClick={() => setActiveTab('users')}
-          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition ${
+          className={`inline-flex shrink-0 whitespace-nowrap items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold transition ${
             activeTab === 'users'
               ? 'bg-indigo-600 text-white shadow-sm'
               : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
           }`}
         >
-          <Users className="h-4 w-4" />
+          <Users className="h-4 w-4 shrink-0" />
           Người dùng & Duyệt GV ({users.length})
         </button>
 
         <button
           type="button"
           onClick={() => setActiveTab('categories')}
-          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition ${
+          className={`inline-flex shrink-0 whitespace-nowrap items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold transition ${
             activeTab === 'categories'
               ? 'bg-indigo-600 text-white shadow-sm'
               : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
           }`}
         >
-          <Layers className="h-4 w-4" />
+          <Layers className="h-4 w-4 shrink-0" />
           Quản lý Danh mục ({categories.length})
         </button>
 
         <button
           type="button"
           onClick={() => setActiveTab('courses')}
-          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition ${
+          className={`inline-flex shrink-0 whitespace-nowrap items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold transition ${
             activeTab === 'courses'
               ? 'bg-indigo-600 text-white shadow-sm'
               : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
           }`}
         >
-          <BookOpen className="h-4 w-4" />
+          <BookOpen className="h-4 w-4 shrink-0" />
           Toàn bộ Khóa học ({allCourses.length})
         </button>
 
         <button
           type="button"
           onClick={() => setActiveTab('logs')}
-          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition ${
+          className={`inline-flex shrink-0 whitespace-nowrap items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold transition ${
             activeTab === 'logs'
               ? 'bg-indigo-600 text-white shadow-sm'
               : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
           }`}
         >
-          <History className="h-4 w-4" />
+          <History className="h-4 w-4 shrink-0" />
           Nhật ký Hệ thống (Audit Logs)
         </button>
       </div>
@@ -442,8 +442,8 @@ const AdminDashboard = () => {
       {/* TAB 1: QUẢN LÝ NGƯỜI DÙNG & PHÊ DUYỆT GIẢNG VIÊN */}
       {activeTab === 'users' && (
         <div className="mt-6 rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
-          <div className="p-5 border-b border-slate-100 flex flex-col md:flex-row gap-3">
-            <div className="relative flex-1">
+          <div className="p-4 sm:p-5 border-b border-slate-100 grid grid-cols-1 sm:grid-cols-2 lg:flex gap-2.5 sm:gap-3">
+            <div className="relative sm:col-span-2 lg:flex-1">
               <Search className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
@@ -487,9 +487,109 @@ const AdminDashboard = () => {
             </select>
           </div>
 
-          <div className="overflow-x-auto">
+          {/* Danh sách dạng Thẻ cho Điện thoại (Mobile < md) */}
+          <div className="md:hidden divide-y divide-slate-100">
+            {users.map((u) => {
+              const isSelf = String(u._id) === String(currentAdmin?._id);
+              return (
+                <div key={u._id} className="p-4 space-y-3">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-extrabold text-slate-900">{u.fullName}</p>
+                      <p className="truncate text-xs text-slate-500">{u.email}</p>
+                    </div>
+                    {u.isLocked ? (
+                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-rose-100 px-2.5 py-0.5 text-[11px] font-bold text-rose-700">
+                        <ShieldAlert className="h-3 w-3" />
+                        Đã khóa
+                      </span>
+                    ) : (
+                      <span className="shrink-0 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">
+                        Hoạt động
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span
+                        className={`rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${getRoleBadgeClass(
+                          u.role
+                        )}`}
+                      >
+                        {getRoleLabel(u.role)}
+                      </span>
+                      {u.role === 'teacher' && u.teacherStatus === 'pending' && (
+                        <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-800">
+                          Chờ duyệt
+                        </span>
+                      )}
+                      {u.role === 'teacher' && u.teacherStatus === 'rejected' && (
+                        <span className="rounded-full bg-rose-100 px-2 py-0.5 text-[11px] font-bold text-rose-700">
+                          Đã từ chối
+                        </span>
+                      )}
+                    </div>
+                    <span className="text-slate-400">Tham gia: {formatDate(u.createdAt)}</span>
+                  </div>
+
+                  {!isSelf && (
+                    <div className="flex items-center gap-2 pt-1">
+                      {u.role === 'teacher' && u.teacherStatus === 'pending' && (
+                        <>
+                          <button
+                            type="button"
+                            onClick={() => handleTeacherApproval(u, 'approved')}
+                            className="inline-flex flex-1 whitespace-nowrap justify-center items-center gap-1 rounded-xl bg-indigo-600 px-2.5 py-2 text-xs font-bold text-white hover:bg-indigo-700"
+                          >
+                            <UserCheck className="h-3.5 w-3.5 shrink-0" />
+                            Duyệt GV
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleTeacherApproval(u, 'rejected')}
+                            className="inline-flex flex-1 whitespace-nowrap justify-center items-center gap-1 rounded-xl border border-amber-300 bg-amber-50 px-2.5 py-2 text-xs font-bold text-amber-800 hover:bg-amber-100"
+                          >
+                            <UserX className="h-3.5 w-3.5 shrink-0" />
+                            Từ chối
+                          </button>
+                        </>
+                      )}
+
+                      <button
+                        type="button"
+                        onClick={() => handleToggleLock(u)}
+                        className={`inline-flex flex-1 whitespace-nowrap justify-center items-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-bold transition ${
+                          u.isLocked
+                            ? 'bg-emerald-600 text-white hover:bg-emerald-700'
+                            : 'border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100'
+                        }`}
+                      >
+                        {u.isLocked ? (
+                          <>
+                            <Unlock className="h-3.5 w-3.5 shrink-0" />
+                            Mở khóa
+                          </>
+                        ) : (
+                          <>
+                            <Lock className="h-3.5 w-3.5 shrink-0" />
+                            {u.role === 'teacher' && u.teacherStatus === 'pending'
+                              ? 'Khóa'
+                              : 'Khóa tài khoản'}
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Bảng Người dùng đầy đủ cho Laptop / Tablet (md+) */}
+          <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-slate-50 text-xs font-bold uppercase text-slate-600">
+              <thead className="bg-slate-50 text-xs font-bold uppercase text-slate-600 whitespace-nowrap">
                 <tr>
                   <th className="px-6 py-3.5">Người dùng</th>
                   <th className="px-6 py-3.5">Vai trò & Xét duyệt</th>
@@ -718,9 +818,65 @@ const AdminDashboard = () => {
       {/* TAB 3: QUẢN LÝ TOÀN BỘ KHÓA HỌC */}
       {activeTab === 'courses' && (
         <div className="mt-6 rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
-          <div className="overflow-x-auto">
+          {/* Giao diện thẻ Khóa học cho Điện thoại (Mobile < md) */}
+          <div className="md:hidden divide-y divide-slate-100">
+            {allCourses.map((c) => (
+              <div key={c._id} className="p-4 space-y-2.5">
+                <div className="flex items-start justify-between gap-2">
+                  <Link
+                    to={`/courses/${c._id}`}
+                    className="text-sm font-extrabold text-slate-900 hover:text-indigo-600"
+                  >
+                    [{c.code}] {c.title}
+                  </Link>
+                  <span
+                    className={`shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+                      c.isPublished
+                        ? 'bg-emerald-100 text-emerald-700'
+                        : 'bg-amber-100 text-amber-700'
+                    }`}
+                  >
+                    {c.isPublished ? 'Đang mở' : 'Tạm ẩn'}
+                  </span>
+                </div>
+                <p className="text-xs font-semibold text-indigo-700">
+                  {c.category?.name || '—'} • GV: {c.teacher?.fullName}
+                </p>
+                <div className="flex items-center justify-between gap-2 pt-1">
+                  <span className="text-xs text-slate-500">
+                    {c.studentCount || 0} SV • {c.materialsCount || 0} bài •{' '}
+                    {c.assignmentCount || 0} BT • {c.quizCount || 0} Quiz
+                  </span>
+                  <div className="inline-flex shrink-0 items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => handleToggleCoursePublish(c)}
+                      title={c.isPublished ? 'Tạm ẩn khóa học' : 'Mở lại khóa học'}
+                      className="rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-100"
+                    >
+                      {c.isPublished ? (
+                        <EyeOff className="h-4 w-4" />
+                      ) : (
+                        <Eye className="h-4 w-4 text-emerald-600" />
+                      )}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteCourseAdmin(c)}
+                      title="Xóa khóa học"
+                      className="rounded-lg border border-slate-200 p-2 text-slate-600 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-slate-50 text-xs font-bold uppercase text-slate-600">
+              <thead className="bg-slate-50 text-xs font-bold uppercase text-slate-600 whitespace-nowrap">
                 <tr>
                   <th className="px-6 py-3.5">Khóa học</th>
                   <th className="px-6 py-3.5">Danh mục</th>
@@ -795,7 +951,7 @@ const AdminDashboard = () => {
       {/* TAB 4: NHẬT KÝ HOẠT ĐỘNG HỆ THỐNG (AUDIT LOGS) */}
       {activeTab === 'logs' && (
         <div className="mt-6 rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
-          <div className="p-5 border-b border-slate-100 flex items-center justify-between">
+          <div className="p-4 sm:p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
               <h2 className="text-base font-extrabold text-slate-900">
                 Nhật ký Hoạt động Quản trị & Bảo mật (Audit Logs)
@@ -805,7 +961,7 @@ const AdminDashboard = () => {
               </p>
             </div>
             {logPagination && (
-              <div className="flex items-center gap-2 text-xs">
+              <div className="flex items-center gap-2 text-xs self-start sm:self-auto">
                 <button
                   type="button"
                   disabled={logPage <= 1}
@@ -814,7 +970,7 @@ const AdminDashboard = () => {
                 >
                   Trước
                 </button>
-                <span className="font-semibold text-slate-600">
+                <span className="font-semibold text-slate-600 whitespace-nowrap">
                   Trang {logPagination.page} / {logPagination.totalPages}
                 </span>
                 <button
@@ -829,9 +985,32 @@ const AdminDashboard = () => {
             )}
           </div>
 
-          <div className="overflow-x-auto">
+          {/* Giao diện thẻ Audit Logs cho Điện thoại (Mobile < md) */}
+          <div className="md:hidden divide-y divide-slate-100">
+            {auditLogs.map((log) => (
+              <div key={log._id} className="p-4 space-y-1.5 text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="rounded-md bg-indigo-50 px-2 py-0.5 font-mono font-bold text-indigo-700">
+                    {log.action}
+                  </span>
+                  <span className="text-[11px] text-slate-400">
+                    {formatDateTime(log.createdAt)}
+                  </span>
+                </div>
+                <p className="font-bold text-slate-900">
+                  {log.actorName}{' '}
+                  {log.targetName ? (
+                    <span className="font-semibold text-slate-600">→ {log.targetName}</span>
+                  ) : null}
+                </p>
+                {log.details && <p className="text-slate-600">{log.details}</p>}
+              </div>
+            ))}
+          </div>
+
+          <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-slate-50 text-xs font-bold uppercase text-slate-600">
+              <thead className="bg-slate-50 text-xs font-bold uppercase text-slate-600 whitespace-nowrap">
                 <tr>
                   <th className="px-6 py-3.5">Thời gian</th>
                   <th className="px-6 py-3.5">Người thực hiện</th>
